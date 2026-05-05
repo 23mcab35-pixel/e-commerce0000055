@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container mt-5" id="product"></div>
+
+<script>
+let data = [
+{ id:1, name:"iPhone 15", price:80000, img:"https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg" },
+{ id:2, name:"Samsung S23", price:70000, img:"https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg" }
+];
+
+let id = new URLSearchParams(window.location.search).get("id");
+let p = data.find(x=>x.id==id);
+
+document.getElementById("product").innerHTML = `
+<div class="card">
+<img src="${p.img}">
+<h2>${p.name}</h2>
+<p>₹${p.price}</p>
+<button onclick="addCart('${p.name}')" class="btn btn-success">Add to Cart</button>
+</div>
+`;
+
+function addCart(name){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.push(name);
+localStorage.setItem("cart", JSON.stringify(cart));
+alert("Added to cart");
+}
+</script>
+
+</body>
+</html>
